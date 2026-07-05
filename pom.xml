@@ -115,10 +115,10 @@
         <commonsfx.version>0.0.1</commonsfx.version>
     </properties>
 
-    <!--
-            JavaFX
-    -->
     <dependencies>
+        <!--
+            JavaFX
+        -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -149,6 +149,18 @@
             <artifactId>javafx-media</artifactId>
             <version>${javafx.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-web</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-netbeans-libs-javafx</artifactId>
+            <version>RELEASE290</version>
+        </dependency>
+
 
         <!--
                 CommonsFX
@@ -210,6 +222,10 @@
                 <exclusion>
                     <groupId>org.openjfx</groupId>
                     <artifactId>javafx-media</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.openjfx</groupId>
+                    <artifactId>javafx-web</artifactId>
                 </exclusion>
             </exclusions>
         </dependency>
@@ -482,12 +498,6 @@
                 <version>14.4</version>
                 <extensions>true</extensions>
                 <configuration>
-                    <moduleDependencies>
-                        <dependency>
-                            <id>org.netbeans.api:org-netbeans-libs-javafx</id>
-                            <type>impl</type>
-                        </dependency>
-                    </moduleDependencies>
                     <publicPackages>
                         <publicPackage>atlantafx.base.controls.*</publicPackage>
                         <publicPackage>com.dlsc.formsfx.model.structure.*</publicPackage>
@@ -605,6 +615,31 @@
                 <configuration>
                     <arguments>-DskipTests</arguments>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>com.github.stefanofornari</groupId>
+                <artifactId>truezip-maven-plugin</artifactId>
+                <version>0.1.4</version>
+                <executions>
+                    <execution>
+                        <id>remove-native-jars</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>remove</goal>
+                        </goals>
+                        <configuration>
+                            <fileset>
+                                <directory>${project.build.directory}/${project.artifactId}-${project.version}.nbm</directory>
+                                <includes>
+                                    <include>**/*-linux.jar</include>
+                                    <include>**/*-windows.jar</include>
+                                    <include>**/*-macos.jar</include>
+                                </includes>
+                            </fileset>
+                            <immediateUpdate>true</immediateUpdate>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
