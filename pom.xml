@@ -105,7 +105,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <netbeans.version>RELEASE140</netbeans.version>
-        <javafx.version>21.0.10</javafx.version>
+        <javafx.version>21.0.11</javafx.version>
         <preferencesfx.version>26.0.5</preferencesfx.version>
         <formsfx.version>26.0.4</formsfx.version>
         <controlsfx.version>11.2.3</controlsfx.version>
@@ -115,10 +115,10 @@
         <commonsfx.version>0.0.1</commonsfx.version>
     </properties>
 
-    <dependencies>
-        <!--
+    <!--
             JavaFX
-        -->
+    -->
+    <dependencies>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -141,26 +141,46 @@
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>${javafx.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
             <artifactId>javafx-media</artifactId>
             <version>${javafx.version}</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-web</artifactId>
             <version>${javafx.version}</version>
+            <scope>provided</scope>
         </dependency>
-
         <dependency>
-            <groupId>org.netbeans.api</groupId>
-            <artifactId>org-netbeans-libs-javafx</artifactId>
-            <version>RELEASE290</version>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>win</classifier>
         </dependency>
-
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>linux</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>mac</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>mac-aarch64</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>linux-aarch64</classifier>
+        </dependency>
 
         <!--
                 CommonsFX
@@ -499,6 +519,8 @@
                 <extensions>true</extensions>
                 <configuration>
                     <publicPackages>
+                        <publicPackage>javafx.**</publicPackage>
+                    <publicPackage>com.sun.javafx.**</publicPackage>
                         <publicPackage>atlantafx.base.controls.*</publicPackage>
                         <publicPackage>com.dlsc.formsfx.model.structure.*</publicPackage>
                         <publicPackage>com.dlsc.formsfx.model.validators.*</publicPackage>
@@ -517,25 +539,6 @@
                         <publicPackage>atlantafx.base.util.*</publicPackage>
                         <publicPackage>animatefx.animation.*</publicPackage>
                         <publicPackage>org.controlsfx.control.*</publicPackage>
-                        <publicPackage>javafx.animation.*</publicPackage>
-                        <publicPackage>javafx.application.*</publicPackage>
-                        <publicPackage>javafx.beans.*</publicPackage>
-                        <publicPackage>javafx.beans.binding.*</publicPackage>
-                        <publicPackage>javafx.beans.property.*</publicPackage>
-                        <publicPackage>javafx.beans.value.*</publicPackage>
-                        <publicPackage>javafx.collections.*</publicPackage>
-                        <publicPackage>javafx.css.*</publicPackage>
-                        <publicPackage>javafx.converter.*</publicPackage>
-                        <publicPackage>javafx.embed.swing.*</publicPackage>
-                        <publicPackage>javafx.event.*</publicPackage>
-                        <publicPackage>javafx.fxml.*</publicPackage>
-                        <publicPackage>javafx.geometry.*</publicPackage>
-                        <publicPackage>javafx.scene.*</publicPackage>
-                        <publicPackage>javafx.scene.control.*</publicPackage>
-                        <publicPackage>javafx.scene.layout.*</publicPackage>
-                        <publicPackage>javafx.scene.text.*</publicPackage>
-                        <publicPackage>javafx.stage.*</publicPackage>
-                        <publicPackage>javafx.util.*</publicPackage>
                         <publicPackage>ste.commons.javafx.collections.*</publicPackage>
                         <publicPackage>ste.commons.javafx.property.*</publicPackage>
                         <publicPackage>ste.netbeans.javafx.*</publicPackage>
@@ -616,38 +619,13 @@
                     <arguments>-DskipTests</arguments>
                 </configuration>
             </plugin>
-            <plugin>
-                <groupId>com.github.stefanofornari</groupId>
-                <artifactId>truezip-maven-plugin</artifactId>
-                <version>0.1.4</version>
-                <executions>
-                    <execution>
-                        <id>remove-native-jars</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>remove</goal>
-                        </goals>
-                        <configuration>
-                            <fileset>
-                                <directory>${project.build.directory}/${project.artifactId}-${project.version}.nbm</directory>
-                                <includes>
-                                    <include>**/*-linux.jar</include>
-                                    <include>**/*-windows.jar</include>
-                                    <include>**/*-macos.jar</include>
-                                </includes>
-                            </fileset>
-                            <immediateUpdate>true</immediateUpdate>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
         </plugins>
     </build>
 
     <scm>
         <connection>scm:git:git@github.com:stefanofornari/nb-javafx-toolkit.git</connection>
         <url>https://github.com/stefanofornari/nb-javafx-toolkit/tree/main</url>
-        <tag>nb-javafx-toolkit-0.0.0</tag>
+        <tag>nb-javafx-toolkit-0.0.7</tag>
     </scm>
 
     <distributionManagement>
