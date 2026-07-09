@@ -1,6 +1,11 @@
 # JavaFX Toolkit for NetBeans
 
-NetBeans wrapper module providing top-quality JavaFX libraries and components for modern UI development.
+NetBeans wrapper module providing top-quality JavaFX libraries and components for modern UI development
+without the need of Netbeans JavaFX for Linux/Mac/Windows.
+
+The goal is that importing just JavaFX Toolkit you can build NB modules that
+use JavaFX UI and advanced controls, forms, options panels, syles an icons and
+more.
 
 ## Bundled Libraries
 
@@ -27,7 +32,7 @@ Add this to your NetBeans module's `pom.xml`:
 <dependency>
     <groupId>com.github.stefanofornari</groupId>
     <artifactId>nb-javafx-toolkit</artifactId>
-    <version>0.0.2</version>
+    <version>0.0.8</version>
     <type>nbm</type>
 </dependency>
 ```

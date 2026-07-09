@@ -11,12 +11,13 @@
     <description>
         <![CDATA[
         <p>
-            NetBeans wrapper module that provides to NetBeans plug-ins top quality FX libraries and components.
+            NetBeans wrapper module that provides to NetBeans plug-ins top quality FX libraries and components
+            without the need of Netbeans JavaFX for Linux/Windows/Mac.
         </p>
         <p>In particular:</p>
         <ul>
             <li>
-                <b>JavaFX v21.0.10</b>
+                <b>JavaFX v21.0.11</b>
                 <ul>
                     <li>org.javafx:javafx-base</li>
                     <li>org.javafx:javafx-controls</li>
@@ -175,12 +176,17 @@
             <version>${javafx.version}</version>
             <classifier>mac-aarch64</classifier>
         </dependency>
-        <dependency>
+        <!--
+            Uncomment the below to support ARM architecture. Currently we can
+            not deliver both x86_64 and ARM simultaneusly beccause the so files
+            have the same name.
+        -->
+        <!--dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
             <version>${javafx.version}</version>
             <classifier>linux-aarch64</classifier>
-        </dependency>
+        </dependency-->
 
         <!--
                 CommonsFX
@@ -519,29 +525,17 @@
                 <extensions>true</extensions>
                 <configuration>
                     <publicPackages>
-                        <publicPackage>javafx.**</publicPackage>
-                    <publicPackage>com.sun.javafx.**</publicPackage>
-                        <publicPackage>atlantafx.base.controls.*</publicPackage>
-                        <publicPackage>com.dlsc.formsfx.model.structure.*</publicPackage>
-                        <publicPackage>com.dlsc.formsfx.model.validators.*</publicPackage>
-                        <publicPackage>com.dlsc.formsfx.view.controls.*</publicPackage>
-                        <publicPackage>com.dlsc.formsfx.view.renderer.*</publicPackage>
-                        <publicPackage>com.dlsc.formsfx.view.util.*</publicPackage>
-                        <publicPackage>com.dlsc.preferencesfx.*</publicPackage>
-                        <publicPackage>com.dlsc.preferencesfx.model.*</publicPackage>
-                        <publicPackage>com.dlsc.preferencesfx.view.*</publicPackage>
-                        <publicPackage>devtoolsfx.gui.*</publicPackage>
-                        <publicPackage>org.kordamp.ikonli.*</publicPackage>
-                        <publicPackage>org.kordamp.ikonli.javafx.*</publicPackage>
-                        <publicPackage>org.kordamp.ikonli.feather.*</publicPackage>
-                        <publicPackage>org.kordamp.ikonli.material2.*</publicPackage>
-                        <publicPackage>atlantafx.base.theme.*</publicPackage>
-                        <publicPackage>atlantafx.base.util.*</publicPackage>
                         <publicPackage>animatefx.animation.*</publicPackage>
-                        <publicPackage>org.controlsfx.control.*</publicPackage>
-                        <publicPackage>ste.commons.javafx.collections.*</publicPackage>
-                        <publicPackage>ste.commons.javafx.property.*</publicPackage>
-                        <publicPackage>ste.netbeans.javafx.*</publicPackage>
+                        <publicPackage>atlantafx.**</publicPackage>
+                        <publicPackage>com.sun.javafx.**</publicPackage>
+                        <publicPackage>com.dlsc.formsfx.**</publicPackage>
+                        <publicPackage>com.dlsc.preferencesfx.**</publicPackage>
+                        <publicPackage>devtoolsfx.gui.*</publicPackage>
+                        <publicPackage>javafx.**</publicPackage>
+                        <publicPackage>org.controlsfx.**</publicPackage>
+                        <publicPackage>org.kordamp.ikonli.*</publicPackage>
+                        <publicPackage>ste.commons.javafx.**</publicPackage>
+                        <publicPackage>ste.netbeans.javafx.**</publicPackage>
                     </publicPackages>
                     <useOSGiDependencies>false</useOSGiDependencies>
                 </configuration>
