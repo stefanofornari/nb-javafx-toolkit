@@ -1,10 +1,9 @@
 #NEXT
 - Bumbed JavaFX to v23.0.2
 
-#20260709 - v0.0.8
+#20260709 - v0.0.8 - ABORTED
 - Bumped JavaFX to v21.0.11
 - Removed dependency on Netbeans JavaFX implementation to avoid conflicts and issues with classpaths
-
 
 #20260626 - v0.0.7
 - Improved installation sequence to address https://github.com/apache/netbeans/issues/9453

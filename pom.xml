@@ -11,20 +11,20 @@
     <description>
         <![CDATA[
         <p>
-            NetBeans wrapper module that provides to NetBeans plug-ins top quality FX libraries and components
-            without the need of Netbeans JavaFX for Linux/Windows/Mac.
+            NetBeans wrapper module that provides to NetBeans plug-ins top quality Look&Feel.
         </p>
         <p>In particular:</p>
         <ul>
             <li>
-                <b>JavaFX v21.0.11</b>
+                <b>JavaFX v23.0.2</b>
                 <ul>
                     <li>org.javafx:javafx-base</li>
                     <li>org.javafx:javafx-controls</li>
                     <li>org.javafx:javafx-fxml</li>
                     <li>org.javafx:javafx-graphics</li>
                     <li>org.javafx:javafx-media</li>
-                    <li>org.javafx:javafx-swingv</li>
+                    <li>org.javafx:javafx-swing</li>
+                    <li>org.javafx:javafx-web</li>
                 </ul>
             </li>
             <li>
@@ -142,51 +142,14 @@
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
             <artifactId>javafx-media</artifactId>
             <version>${javafx.version}</version>
-            <scope>provided</scope>
         </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-web</artifactId>
-            <version>${javafx.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>${javafx.version}</version>
-            <classifier>win</classifier>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>${javafx.version}</version>
-            <classifier>linux</classifier>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>${javafx.version}</version>
-            <classifier>mac</classifier>
-        </dependency>
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>${javafx.version}</version>
-            <classifier>mac-aarch64</classifier>
-        </dependency>
-        <!--
-            Uncomment the below to support ARM architecture. Currently we can
-            not deliver both x86_64 and ARM simultaneusly beccause the so files
-            have the same name.
-        -->
-        <!--dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-graphics</artifactId>
-            <version>${javafx.version}</version>
-            <classifier>linux-aarch64</classifier>
-        </dependency-->
 
         <!--
                 CommonsFX
@@ -524,6 +487,12 @@
                 <version>14.4</version>
                 <extensions>true</extensions>
                 <configuration>
+                    <moduleDependencies>
+                        <dependency>
+                            <id>org.netbeans.api:org-netbeans-libs-javafx</id>
+                            <type>impl</type>
+                        </dependency>
+                    </moduleDependencies>
                     <publicPackages>
                         <publicPackage>animatefx.animation.*</publicPackage>
                         <publicPackage>atlantafx.**</publicPackage>
