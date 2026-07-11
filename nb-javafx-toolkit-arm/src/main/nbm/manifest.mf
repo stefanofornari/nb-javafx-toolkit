@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Created-By: Stefano Fornari
+OpenIDE-Module: com.github.stefanofornari.nb-javafx-toolkit-arm
+OpenIDE-Module-Name: JavaFX Toolkit ARM
+OpenIDE-Module-Specification-Version: 0.0.9.SNAPSHOT
+OpenIDE-Module-Display-Category: Libraries
+OpenIDE-Module-Long-Description: JavaFX Toolkit for NetBeans - ARM platform support (Linux AArch64, macOS ARM64, Windows).
+OpenIDE-Module-Short-Description: JavaFX Toolkit ARM

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.github.stefanofornari</groupId>
+        <artifactId>nb-javafx-toolkit-parent</artifactId>
+        <version>0.0.9-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>nb-javafx-toolkit-x86_64</artifactId>
+    <packaging>nbm</packaging>
+
+    <name>JavaFX Toolkit for NetBeans - x86_64</name>
+    <description>
+        JavaFX Toolkit for NetBeans - x86_64 platform module.
+        Includes native libraries for x86_64 architecture (Linux, macOS Intel, and Windows).
+    </description>
+
+    <dependencies>
+        <!-- JavaFX Core Dependencies -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-base</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-swing</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-media</artifactId>
+            <version>${javafx.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-web</artifactId>
+            <version>${javafx.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- x86_64 platform-specific JavaFX graphics -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>linux</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>mac</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+            <classifier>win</classifier>
+        </dependency>
+
+        <!-- CommonsFX -->
+        <dependency>
+            <groupId>com.github.stefanofornari</groupId>
+            <artifactId>commonsfx</artifactId>
+            <version>${commonsfx.version}</version>
+        </dependency>
+
+        <!-- PreferencesFX -->
+        <dependency>
+            <groupId>com.github.stefanofornari</groupId>
+            <artifactId>preferencesfx</artifactId>
+            <version>${preferencesfx.version}</version>
+            <exclusions>
+                <exclusion><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-material2-pack</artifactId></exclusion>
+                <exclusion><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-javafx</artifactId></exclusion>
+                <exclusion><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-core</artifactId></exclusion>
+                <exclusion><groupId>com.github.stefanofornari</groupId><artifactId>formsfx</artifactId></exclusion>
+                <exclusion><groupId>org.controlsfx</groupId><artifactId>controlsfx</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-swing</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-base</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-graphics</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-media</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-web</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- ControlsFX -->
+        <dependency>
+            <groupId>org.controlsfx</groupId>
+            <artifactId>controlsfx</artifactId>
+            <version>${controlsfx.version}</version>
+            <exclusions>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-swing</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-base</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-graphics</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-media</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- FormsFX -->
+        <dependency>
+            <groupId>com.github.stefanofornari</groupId>
+            <artifactId>formsfx</artifactId>
+            <version>${formsfx.version}</version>
+            <exclusions>
+                <exclusion><groupId>org.controlsfx</groupId><artifactId>controlsfx</artifactId></exclusion>
+                <exclusion><groupId>com.github.stefanofornari</groupId><artifactId>nb-javafx-toolkit</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-swing</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-base</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-graphics</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-media</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- AnimateFX -->
+        <dependency>
+            <groupId>io.github.typhon0</groupId>
+            <artifactId>AnimateFX</artifactId>
+            <version>${animatefx.version}</version>
+            <exclusions>
+                <exclusion><groupId>org.controlsfx</groupId><artifactId>controlsfx</artifactId></exclusion>
+                <exclusion><groupId>com.github.stefanofornari</groupId><artifactId>nb-javafx-toolkit</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-swing</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-base</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-graphics</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-media</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- Ikonli -->
+        <dependency><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-core</artifactId><version>${ikonli.version}</version></dependency>
+        <dependency><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-javafx</artifactId><version>${ikonli.version}</version></dependency>
+        <dependency><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-bootstrapicons-pack</artifactId><version>${ikonli.version}</version></dependency>
+        <dependency><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-feather-pack</artifactId><version>${ikonli.version}</version></dependency>
+        <dependency><groupId>org.kordamp.ikonli</groupId><artifactId>ikonli-materialdesign2-pack</artifactId><version>${ikonli.version}</version></dependency>
+
+        <!-- AtlantaFX -->
+        <dependency>
+            <groupId>io.github.mkpaz</groupId>
+            <artifactId>atlantafx-base</artifactId>
+            <version>${atlantafx.version}</version>
+            <exclusions>
+                <exclusion><groupId>org.controlsfx</groupId><artifactId>controlsfx</artifactId></exclusion>
+                <exclusion><groupId>com.github.stefanofornari</groupId><artifactId>nb-javafx-toolkit</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-swing</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-base</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-graphics</artifactId></exclusion>
+                <exclusion><groupId>org.openjfx</groupId><artifactId>javafx-media</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- NetBeans -->
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-modules</artifactId>
+            <version>${netbeans.version}</version>
+            <type>jar</type>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>../src/main/java</sourceDirectory>
+        <resources>
+            <resource>
+                <directory>../src/main/resources</directory>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifestFile>src/main/nbm/manifest.mf</manifestFile>
+                    </archive>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.netbeans.utilities</groupId>
+                <artifactId>nbm-maven-plugin</artifactId>
+                <extensions>true</extensions>
+                <configuration>
+                    <cluster>platform/x86_64</cluster>
+                    <publicPackages>
+                        <publicPackage>animatefx.animation.*</publicPackage>
+                        <publicPackage>atlantafx.**</publicPackage>
+                        <publicPackage>com.sun.javafx.**</publicPackage>
+                        <publicPackage>com.dlsc.formsfx.**</publicPackage>
+                        <publicPackage>com.dlsc.preferencesfx.**</publicPackage>
+                        <publicPackage>devtoolsfx.gui.*</publicPackage>
+                        <publicPackage>javafx.**</publicPackage>
+                        <publicPackage>org.controlsfx.**</publicPackage>
+                        <publicPackage>org.kordamp.ikonli.*</publicPackage>
+                        <publicPackage>ste.commons.javafx.**</publicPackage>
+                        <publicPackage>ste.netbeans.javafx.**</publicPackage>
+                    </publicPackages>
+                    <useOSGiDependencies>false</useOSGiDependencies>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

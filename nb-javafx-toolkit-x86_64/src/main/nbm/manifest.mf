@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Created-By: Stefano Fornari
+OpenIDE-Module: com.github.stefanofornari.nb-javafx-toolkit-x86_64
+OpenIDE-Module-Name: JavaFX Toolkit x86_64
+OpenIDE-Module-Specification-Version: 0.0.9.SNAPSHOT
+OpenIDE-Module-Display-Category: Libraries
+OpenIDE-Module-Long-Description: JavaFX Toolkit for NetBeans - x86_64 platform support (Linux, macOS Intel, Windows).
+OpenIDE-Module-Short-Description: JavaFX Toolkit x86_64

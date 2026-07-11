@@ -1,3 +1,0 @@
-Manifest-Version: 1.0
-Created-By: Stefano Fornari
-OpenIDE-Module-Display-Category: Libraries
