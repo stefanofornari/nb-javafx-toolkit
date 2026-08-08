@@ -35,6 +35,7 @@ public class Install extends ModuleInstall implements Runnable {
     @Override
     public void run() {
         LOG.info(() -> "Starting NetBeans JavaFX Toolkit");
+        LOG.info(() -> new FXVersion().toString());
 
         LOG.info("Setting up toolkit host services");
         FXLauncherStub.registerCallback(JFXPanel.hostServices);

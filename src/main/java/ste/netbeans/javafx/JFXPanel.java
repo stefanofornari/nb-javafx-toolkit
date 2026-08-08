@@ -28,6 +28,15 @@ public class JFXPanel extends javafx.embed.swing.JFXPanel {
 
     protected final static CompletableFuture<HostServices> hostServices = new CompletableFuture<>();
 
+    public static FXVersion fxVersion() {
+        return new FXVersion(
+                System.getProperty("java.vendor"),
+                System.getProperty("java.vm.vendor"),
+                System.getProperty("java.vm.name"),
+                System.getProperty("java.runtime.version"),
+                System.getProperty("javafx.version"));
+    }
+
     public HostServices hostServices() {
         try {
             return hostServices.get();
