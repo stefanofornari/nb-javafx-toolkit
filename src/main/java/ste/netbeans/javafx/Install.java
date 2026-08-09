@@ -43,7 +43,7 @@ public class Install extends ModuleInstall implements Runnable {
             try {
                 Application.launch(FXLauncherStub.class);
             } catch (IllegalStateException e) {
-                LOG.log(Level.INFO, "JavaFX alrady initialized", e);
+                LOG.log(Level.INFO, "JavaFX already initialized", e);
             }
         }, "FX-HostServices-Bootstrap");
 

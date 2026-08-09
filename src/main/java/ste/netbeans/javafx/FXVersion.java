@@ -17,7 +17,7 @@
 package ste.netbeans.javafx;
 
 /** Details of the JavaFX runtime and JDK running the toolkit. */
-record FXVersion(
+public record FXVersion(
         String vendor,
         String vmVendor,
         String vmName,
