@@ -241,7 +241,7 @@ public final class UpdateCenterOptIn {
     }
 
     /** The dialog; to be called in the JavaFX thread */
-    Alert dialog(final String title, final String question) {
+    Alert dialog(final String title, final String question, final boolean dark) {
         final Alert dialog =
             new Alert(Alert.AlertType.CONFIRMATION, question, ButtonType.YES, ButtonType.NO);
         dialog.setTitle(title);
@@ -250,16 +250,23 @@ public final class UpdateCenterOptIn {
             dialog.setGraphic(new ImageView(image));
         }
         // only this dialog: the application stylesheet is shared by all plugins
-        dialog.getDialogPane().getScene().setUserAgentStylesheet(stylesheet());
+        dialog.getDialogPane().getScene().setUserAgentStylesheet(stylesheet(dark));
         // do not truncate the text
         dialog.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
 
         return dialog;
     }
 
-    private String stylesheet() {
-        final Theme theme =
-            UIManager.getBoolean("nb.dark.theme") ? new NordDark() : new NordLight();
+    /**
+     * Not to be called in the JavaFX thread: on macOS, Swing initialising in
+     * another thread waits for it, which ends in a deadlock.
+     */
+    boolean isDarkIDE() {
+        return UIManager.getBoolean("nb.dark.theme");
+    }
+
+    private String stylesheet(final boolean dark) {
+        final Theme theme = dark ? new NordDark() : new NordLight();
 
         // resolved here: JavaFX may not see the classes of this module
         return theme.getClass().getResource(theme.getUserAgentStylesheet()).toExternalForm();
@@ -268,9 +275,10 @@ public final class UpdateCenterOptIn {
     /** Shows the dialog without blocking the caller */
     private CompletableFuture<Boolean> askUser(final String title, final String question) {
         final CompletableFuture<Boolean> answer = new CompletableFuture<>();
+        final boolean dark = isDarkIDE();  // Swing: read it before changing thread
 
         Platform.runLater(() -> {
-            final Alert dialog = dialog(title, question);
+            final Alert dialog = dialog(title, question, dark);
             // the IDE window is Swing and cannot own the dialog: keep it in sight
             ((Stage) dialog.getDialogPane().getScene().getWindow()).setAlwaysOnTop(true);
 

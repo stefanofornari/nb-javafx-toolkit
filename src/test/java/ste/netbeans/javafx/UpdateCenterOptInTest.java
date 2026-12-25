@@ -166,7 +166,7 @@ class UpdateCenterOptInTest {
     void dialog_asks_yes_or_no() throws Exception {
         startJavaFX();
 
-        final Alert dialog = inJavaFX(() -> center(URL).dialog("a title", "a question"));
+        final Alert dialog = inJavaFX(() -> center(URL).dialog("a title", "a question", false));
 
         then(dialog.getTitle()).isEqualTo("a title");
         then(dialog.getContentText()).isEqualTo("a question");
@@ -174,13 +174,19 @@ class UpdateCenterOptInTest {
     }
 
     @Test
-    void dialog_follows_the_ide_theme_with_atlantafx() throws Exception {
+    void dialog_is_styled_with_atlantafx() throws Exception {
         startJavaFX();
 
-        then(stylesheetOfDialog()).endsWith("atlantafx/base/theme/nord-light.css");
+        then(stylesheetOfDialog(false)).endsWith("atlantafx/base/theme/nord-light.css");
+        then(stylesheetOfDialog(true)).endsWith("atlantafx/base/theme/nord-dark.css");
+    }
+
+    @Test
+    void theme_follows_the_ide() {
+        then(center(URL).isDarkIDE()).isFalse();
         UIManager.put("nb.dark.theme", true);
         try {
-            then(stylesheetOfDialog()).endsWith("atlantafx/base/theme/nord-dark.css");
+            then(center(URL).isDarkIDE()).isTrue();
         } finally {
             UIManager.put("nb.dark.theme", null);
         }
@@ -192,7 +198,7 @@ class UpdateCenterOptInTest {
         final WritableImage image = new WritableImage(8, 8);
 
         final Alert dialog = inJavaFX(
-            () -> new UpdateCenterOptIn(URL, "Test Center", image).dialog("a title", "a question")
+            () -> new UpdateCenterOptIn(URL, "Test Center", image).dialog("a title", "a question", false)
         );
 
         then(((ImageView) dialog.getGraphic()).getImage()).isSameAs(image);
@@ -200,9 +206,9 @@ class UpdateCenterOptInTest {
 
     // --------------------------------------------------------- private methods
 
-    private String stylesheetOfDialog() throws Exception {
+    private String stylesheetOfDialog(final boolean dark) throws Exception {
         return inJavaFX(
-            () -> center(URL).dialog("a title", "a question")
+            () -> center(URL).dialog("a title", "a question", dark)
                 .getDialogPane().getScene().getUserAgentStylesheet()
         );
     }
