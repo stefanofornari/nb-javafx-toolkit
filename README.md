@@ -21,7 +21,7 @@ more.
 
 `ste.netbeans.javafx.UpdateCenterOptIn` (from v0.1.1) asks the user at startup
 whether to add your update center. Plugins using the same URL share the center
-and the answer. The question is a JavaFX dialog with the AtlantaFX Primer theme
+and the answer. The question is a JavaFX dialog with the AtlantaFX Nord theme
 (light or dark, following the IDE); an optional third argument, a
 `javafx.scene.image.Image`, replaces its question mark
 (e.g. `new Image(getClass().getResourceAsStream("logo.png"))`).

@@ -16,8 +16,8 @@
  */
 package ste.netbeans.javafx;
 
-import atlantafx.base.theme.PrimerDark;
-import atlantafx.base.theme.PrimerLight;
+import atlantafx.base.theme.NordDark;
+import atlantafx.base.theme.NordLight;
 import atlantafx.base.theme.Theme;
 import java.io.IOException;
 import java.net.URI;
@@ -259,7 +259,7 @@ public final class UpdateCenterOptIn {
 
     private String stylesheet() {
         final Theme theme =
-            UIManager.getBoolean("nb.dark.theme") ? new PrimerDark() : new PrimerLight();
+            UIManager.getBoolean("nb.dark.theme") ? new NordDark() : new NordLight();
 
         // resolved here: JavaFX may not see the classes of this module
         return theme.getClass().getResource(theme.getUserAgentStylesheet()).toExternalForm();

@@ -177,10 +177,10 @@ class UpdateCenterOptInTest {
     void dialog_follows_the_ide_theme_with_atlantafx() throws Exception {
         startJavaFX();
 
-        then(stylesheetOfDialog()).endsWith("atlantafx/base/theme/primer-light.css");
+        then(stylesheetOfDialog()).endsWith("atlantafx/base/theme/nord-light.css");
         UIManager.put("nb.dark.theme", true);
         try {
-            then(stylesheetOfDialog()).endsWith("atlantafx/base/theme/primer-dark.css");
+            then(stylesheetOfDialog()).endsWith("atlantafx/base/theme/nord-dark.css");
         } finally {
             UIManager.put("nb.dark.theme", null);
         }
