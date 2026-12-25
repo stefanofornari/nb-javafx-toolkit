@@ -17,6 +17,26 @@ more.
 - **[AtlantaFX](https://github.com/mkpaz/atlantafx) v2.1.0**: Modern CSS themes for JavaFX.
 - **[CommonsFX](https://github.com/stefanofornari/preferencesfx) v0.0.1**: Java FX commodities.
 
+## Update Center Opt-In
+
+`ste.netbeans.javafx.UpdateCenterOptIn` (from v0.1.1) asks the user at startup
+whether to add your update center. Plugins using the same URL share the center
+and the answer. The question is a JavaFX dialog with the AtlantaFX Primer theme
+(light or dark, following the IDE); an optional third argument, a
+`javafx.scene.image.Image`, replaces its question mark
+(e.g. `new Image(getClass().getResourceAsStream("logo.png"))`).
+
+```java
+@OnShowing
+public class UpdateCenterSetup implements Runnable {
+    @Override
+    public void run() {
+        new UpdateCenterOptIn("https://example.com/updates.xml", "My Plugins")
+            .ask(UpdateCenterSetup.class);
+    }
+}
+```
+
 ## Quick Start
 
 1. Download the latest `.nbm` from [Releases](https://github.com/stefanofornari/nb-javafx-toolkit/releases).

@@ -1,4 +1,5 @@
 #NEXT
+- Added UpdateCenterOptIn to offer plugin update centers
 - Bumbed JavaFX to v23.0.2
 
 #20260709 - v0.0.8 - ABORTED
