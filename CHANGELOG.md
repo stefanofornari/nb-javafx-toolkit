@@ -1,6 +1,8 @@
 #NEXT
 - Added UpdateCenterOptIn to offer plugin update centers
-- Bumbed JavaFX to v23.0.2
+- Bumped JavaFX to v23.0.2
+- Bumped ControlsFX to v11.2.7
+- Bumped AnimateFX to v1.3.0
 
 #20260709 - v0.0.8 - ABORTED
 - Bumped JavaFX to v21.0.11
