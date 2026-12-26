@@ -473,6 +473,11 @@
             <artifactId>org-openide-util</artifactId>
             <version>${netbeans.version}</version>
         </dependency>
+        <dependency>
+            <groupId>org.netbeans.api</groupId>
+            <artifactId>org-openide-windows</artifactId>
+            <version>${netbeans.version}</version>
+        </dependency>
         <!-- test only: its java.lang.Module stub breaks nbm's dependency verification -->
         <dependency>
             <groupId>org.netbeans.modules</groupId>

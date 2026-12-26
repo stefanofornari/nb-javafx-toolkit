@@ -22,12 +22,10 @@ import atlantafx.base.theme.Theme;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
-import java.util.Arrays;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 import javax.swing.UIManager;
 import javafx.application.Platform;
@@ -59,13 +57,16 @@ import org.openide.util.RequestProcessor;
  *     }
  * }
  * </pre>
- * All plugins using the same URL share one update center and one answer:
+ * All plugins using the same URL share one update center:
  * <ul>
  * <li>enabling, disabling or removing it in Tools &rarr; Plugins &rarr;
  * Settings applies to all of them;</li>
- * <li>once the update center is registered nobody asks again;</li>
- * <li>a "No" holds for all plugins; only a new version of a plugin that has
- * already seen it asks again, at most once per IDE session.</li>
+ * <li>once the update center is registered and enabled nobody asks again;</li>
+ * <li>if it is registered but disabled, the user is asked whether to enable
+ * it;</li>
+ * <li>if it is not registered, each plugin asks again regardless of earlier
+ * answers, so it can still be added later;</li>
+ * <li>only one question is shown at a time.</li>
  * </ul>
  */
 public final class UpdateCenterOptIn {
@@ -73,9 +74,7 @@ public final class UpdateCenterOptIn {
     private static final Logger LOG = Logger.getLogger(UpdateCenterOptIn.class.getName());
     private static final RequestProcessor RP = new RequestProcessor(UpdateCenterOptIn.class);
 
-    private static final String PREFERENCES_ROOT = "ste/netbeans/javafx/updatecenter/";
-    private static final String PREF_ACCEPTED = "accepted";
-    private static final String PREF_ASKED = "asked.";
+    private static final String PREFERENCES_ROOT = "ste/netbeans/updatecenter/";
 
     private final URL url;
     private final String name;
@@ -121,7 +120,7 @@ public final class UpdateCenterOptIn {
     }
 
     /**
-     * Asks the user whether to add the update center, unless already answered.
+     * Asks the user whether to add the update center if it is not registered.
      * Must be called when the IDE is showing.
      *
      * @param plugin any class of the calling plugin
@@ -144,11 +143,14 @@ public final class UpdateCenterOptIn {
 
         if (existing != null) {
             existing.setEnable(enabled);
+            LOG.info(() -> "Update center '" + name + "' (" + url + ") "
+                + (enabled ? "enabled" : "disabled"));
         } else if (enabled) {
             register();
-        }
-        if (enabled) {
-            preferences().putBoolean(PREF_ACCEPTED, true);
+            LOG.info(() -> "Update center '" + name + "' (" + url + ") added and enabled");
+        } else {
+            LOG.info(() -> "Update center '" + name + "' (" + url
+                + ") is not registered; nothing to disable");
         }
     }
 
@@ -159,36 +161,68 @@ public final class UpdateCenterOptIn {
         final String version,
         final Function<String, CompletableFuture<Boolean>> confirm
     ) {
-        final Preferences preferences = preferences();
+        final UpdateUnitProvider existing = provider();
 
-        if (provider() != null) {
-            preferences.putBoolean(PREF_ACCEPTED, true);
+        if (existing != null && existing.isEnabled()) {
+            LOG.info(() -> "Not asking " + plugin + " v" + version + " to add update center '"
+                + name + "' (" + url + "): already registered and enabled");
             return;
         }
-        if (preferences.getBoolean(PREF_ACCEPTED, false)) {
-            return;  // accepted in the past and then removed by the user
-        }
 
-        final String askedVersion = preferences.get(PREF_ASKED + plugin, null);
-        if (version.equals(askedVersion)) {
+        if (System.getProperty(sessionProperty()) != null) {
+            LOG.info(() -> "Not asking " + plugin + " v" + version + " about update center '"
+                + name + "' (" + url + "): a question is already open");
             return;
         }
-        final boolean answeredElsewhere = (askedVersion == null) && askedByAnyPlugin(preferences);
-        preferences.put(PREF_ASKED + plugin, version);
-        if (answeredElsewhere || (System.getProperty(sessionProperty()) != null)) {
+
+        final boolean enabling = existing != null;
+        LOG.info(() -> (enabling
+                ? "Asking " + plugin + " v" + version + " to enable disabled update center '"
+                : "Asking " + plugin + " v" + version + " to add update center '")
+            + name + "' (" + url + ")");
+        final String question = (enabling
+            ? "The \"" + name + "\" update center is installed but disabled.\n\n"
+                + "Enable it so NetBeans can install and update this and other plugins from\n"
+                + url
+            : "Add the \"" + name + "\" update center?\n\n"
+                + "It lets NetBeans install and update this and other plugins from\n"
+                + url)
+            + "\n\nYou can enable, disable or remove it at any time in "
+            + "Tools > Plugins > Settings.";
+        final CompletableFuture<Boolean> answer;
+        try {
+            answer = confirm.apply(question);
+        } catch (RuntimeException x) {
+            LOG.log(Level.WARNING, "Could not ask " + plugin + " v" + version
+                + " about update center '" + name + "' (" + url + ")", x);
+            return;
+        }
+        if (answer == null) {
+            LOG.warning(() -> "Could not ask " + plugin + " v" + version
+                + " about update center '" + name + "' (" + url
+                + "): no question was shown");
             return;
         }
         System.setProperty(sessionProperty(), plugin);
 
-        confirm.apply(
-            "Add the \"" + name + "\" update center?\n\n"
-            + "It lets NetBeans install and update this and other plugins from\n"
-            + url + "\n\n"
-            + "You can enable, disable or remove it at any time in "
-            + "Tools > Plugins > Settings."
-        ).thenAccept(accepted -> {
-            if (accepted) {
+        answer.whenComplete((accepted, error) -> {
+            System.clearProperty(sessionProperty());
+            if (error != null) {
+                LOG.log(Level.WARNING, "Could not ask " + plugin + " v" + version
+                    + " about update center '" + name + "' (" + url + ")", error);
+                return;
+            }
+            if (Boolean.TRUE.equals(accepted)) {
+                LOG.info(() -> (enabling
+                        ? "User accepted enabling update center '"
+                        : "User accepted update center '")
+                    + name + "' (" + url + ") for " + plugin + " v" + version);
                 setEnabled(true);
+            } else {
+                LOG.info(() -> (enabling
+                        ? "User declined enabling update center '"
+                        : "User declined update center '")
+                    + name + "' (" + url + ") for " + plugin + " v" + version);
             }
         });
     }
@@ -202,15 +236,6 @@ public final class UpdateCenterOptIn {
     }
 
     // --------------------------------------------------------- private methods
-
-    private boolean askedByAnyPlugin(final Preferences preferences) {
-        try {
-            return Arrays.stream(preferences.keys()).anyMatch(key -> key.startsWith(PREF_ASKED));
-        } catch (BackingStoreException x) {
-            LOG.log(Level.WARNING, "Could not read preferences", x);
-            return false;
-        }
-    }
 
     /** The registered update center, matched by URL or code name, or null */
     private UpdateUnitProvider provider() {
@@ -232,6 +257,7 @@ public final class UpdateCenterOptIn {
             handle.start();
             try {
                 provider.refresh(handle, true);
+                LOG.info(() -> "Refreshed update center '" + name + "' (" + url + ")");
             } catch (IOException x) {
                 LOG.log(Level.WARNING, "Failed to refresh " + url, x);
             } finally {
@@ -275,17 +301,47 @@ public final class UpdateCenterOptIn {
     /** Shows the dialog without blocking the caller */
     private CompletableFuture<Boolean> askUser(final String title, final String question) {
         final CompletableFuture<Boolean> answer = new CompletableFuture<>();
-        final boolean dark = isDarkIDE();  // Swing: read it before changing thread
+        final boolean dark;
+        try {
+            dark = isDarkIDE();  // Swing: read it before changing thread
+            ensureJavaFXStarted();
+        } catch (Throwable x) {
+            answer.completeExceptionally(x);
+            return answer;
+        }
 
-        Platform.runLater(() -> {
-            final Alert dialog = dialog(title, question, dark);
-            // the IDE window is Swing and cannot own the dialog: keep it in sight
-            ((Stage) dialog.getDialogPane().getScene().getWindow()).setAlwaysOnTop(true);
+        try {
+            Platform.runLater(() -> {
+                try {
+                    final Alert dialog = dialog(title, question, dark);
+                    // the IDE window is Swing and cannot own the dialog: keep it in sight
+                    ((Stage) dialog.getDialogPane().getScene().getWindow()).setAlwaysOnTop(true);
 
-            final boolean accepted = dialog.showAndWait().filter(ButtonType.YES::equals).isPresent();
-            RP.post(() -> answer.complete(accepted));  // off the JavaFX thread
-        });
+                    final boolean accepted =
+                        dialog.showAndWait().filter(ButtonType.YES::equals).isPresent();
+                    RP.post(() -> answer.complete(accepted));  // off the JavaFX thread
+                } catch (Throwable x) {
+                    RP.post(() -> answer.completeExceptionally(x));
+                }
+            });
+        } catch (RuntimeException x) {
+            answer.completeExceptionally(x);
+        }
 
         return answer;
+    }
+
+    /**
+     * The toolkit can be installed while the IDE is running, when its
+     * {@code OnStart} has not run yet: start JavaFX here if needed.
+     */
+    private static void ensureJavaFXStarted() {
+        try {
+            Platform.startup(() -> {});
+            Platform.setImplicitExit(false);
+            LOG.info(() -> "Started the JavaFX toolkit for the update center dialog");
+        } catch (IllegalStateException alreadyStarted) {
+            // JavaFX toolkit already initialized
+        }
     }
 }

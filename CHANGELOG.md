@@ -1,8 +1,22 @@
-#NEXT
+#20261227 - v0.1.1
 - Added UpdateCenterOptIn to offer plugin update centers
-- Bumped JavaFX to v23.0.2
+- Added UpdateCenterSetup to offer the JavaFX Toolkit update center
+- Fixed NetBeans dependency verification failure on java.lang.Module
 - Bumped ControlsFX to v11.2.7
 - Bumped AnimateFX to v1.3.0
+
+#20261120 - v0.1.0
+- Added retrieval and logging of the JDK and JavaFX versions
+- Exposed `FXVersion` and `JFXPanel.fxVersion()`
+- Fixed typo in the "JavaFX already initialized" log message
+- Bumped Java source and target to 21
+- Declared the dependency on the NetBeans JavaFX implementation explicitly
+- Fixed GPG signing configuration
+- Fixed deadlock on macOS reading the IDE theme from the JavaFX thread
+
+#20260711 - v0.0.9
+- Bumped JavaFX to v23.0.2
+- Reverted the changes that made the module independent from the NetBeans JavaFX implementation
 
 #20260709 - v0.0.8 - ABORTED
 - Bumped JavaFX to v21.0.11

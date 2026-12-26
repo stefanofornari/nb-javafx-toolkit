@@ -97,58 +97,70 @@ class UpdateCenterOptInTest {
     }
 
     @Test
-    void declining_holds_for_all_plugins() {
+    void declining_does_not_hold_when_update_center_is_missing() {
         start("one", "1.0", false);
         start("two", "1.0", true);
         nextSession();
         start("one", "1.0", true);
         start("two", "1.0", true);
 
-        then(questions).hasSize(1);
+        then(questions).hasSize(2);
+        then(providers()).hasSize(1).allMatch(UpdateUnitProvider::isEnabled);
+    }
+
+    @Test
+    void asks_again_after_a_no() {
+        start("one", "1.0", false);
+        nextSession();
+        start("one", "1.0", true);
+
+        then(questions).hasSize(2);
+        then(providers()).hasSize(1);
+    }
+
+    @Test
+    void each_plugin_asks_when_update_center_is_missing() {
+        start("one", "1.0", false);
+        start("two", "1.0", false);
+
+        then(questions).hasSize(2);
         then(providers()).isEmpty();
     }
 
     @Test
-    void new_version_asks_again_after_a_no() {
-        start("one", "1.0", false);
-        start("two", "1.0", false);
-        nextSession();
-        start("two", "1.1", false);
-
-        then(questions).hasSize(2);
-    }
-
-    @Test
-    void two_upgraded_plugins_ask_only_once_per_session() {
-        start("one", "1.0", false);
-        start("two", "1.0", false);
-        nextSession();
-        start("one", "1.1", false);
-        start("two", "1.1", false);
-
-        then(questions).hasSize(2);
-    }
-
-    @Test
-    void disabling_holds_for_all_plugins() {
+    void asks_to_enable_disabled_update_center() {
         start("one", "1.0", true);
         center(URL).setEnabled(false);
+        questions.clear();
         nextSession();
         start("two", "1.0", true);
-        start("one", "1.1", true);
+
+        then(questions).hasSize(1);
+        then(questions.get(0))
+            .contains("installed but disabled").contains(URL).contains("Test Center");
+        then(providers()).hasSize(1).allMatch(UpdateUnitProvider::isEnabled);
+    }
+
+    @Test
+    void declining_to_enable_keeps_update_center_disabled() {
+        start("one", "1.0", true);
+        center(URL).setEnabled(false);
+        questions.clear();
+        nextSession();
+        start("two", "1.0", false);
 
         then(questions).hasSize(1);
         then(providers()).hasSize(1).allMatch(p -> !p.isEnabled());
     }
 
     @Test
-    void removing_holds_for_all_plugins() {
+    void asks_again_after_the_update_center_is_removed() {
         start("one", "1.0", true);
         providers().forEach(UpdateUnitProviderFactory.getDefault()::remove);
         nextSession();
-        start("two", "1.0", true);
+        start("two", "1.0", false);
 
-        then(questions).hasSize(1);
+        then(questions).hasSize(2);
         then(providers()).isEmpty();
     }
 
@@ -159,6 +171,42 @@ class UpdateCenterOptInTest {
         start("one", "1.0", true);
 
         then(questions).isEmpty();
+        then(providers()).hasSize(1);
+    }
+
+    @Test
+    void failed_question_does_not_count_as_asked() {
+        center(URL).ask("one", "1.0", question -> {
+            throw new IllegalStateException("Toolkit not initialized");
+        });
+
+        start("one", "1.0", true);
+
+        then(questions).hasSize(1);
+        then(providers()).hasSize(1).allMatch(UpdateUnitProvider::isEnabled);
+    }
+
+    @Test
+    void async_question_failure_does_not_count_as_asked() {
+        final CompletableFuture<Boolean> failed = new CompletableFuture<>();
+        failed.completeExceptionally(new IllegalStateException("Toolkit not initialized"));
+
+        center(URL).ask("one", "1.0", question -> failed);
+
+        start("two", "1.0", true);
+
+        then(questions).hasSize(1);
+        then(providers()).hasSize(1).allMatch(UpdateUnitProvider::isEnabled);
+    }
+
+    @Test
+    void legacy_asked_and_accepted_markers_do_not_block_asking() {
+        center(URL).preferences().put("asked.one", "1.0");
+        center(URL).preferences().putBoolean("accepted", true);
+
+        start("one", "1.0", true);
+
+        then(questions).hasSize(1);
         then(providers()).hasSize(1);
     }
 
