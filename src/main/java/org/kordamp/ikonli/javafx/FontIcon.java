@@ -18,6 +18,9 @@
  * PATCHED by nb-javafx-toolkit from Ikonli 12.4.0: the CSS converters are taken
  * from javafx.css.StyleConverter instead of javafx.css.converter, which
  * org.netbeans.libs.javafx does not export to NetBeans modules.
+ * Also loads the icon font with JavaFXFontLoader on every icon code change:
+ * IkonResolverProvider is a JVM-wide singleton that only uses the FontLoader
+ * of its first caller, so after ikonli-swing the JavaFX font was never loaded.
  */
 package org.kordamp.ikonli.javafx;
 
@@ -81,6 +84,9 @@ public class FontIcon extends Text implements Icon {
         iconCodeProperty().addListener((v, o, n) -> {
             if (n != null) {
                 IkonHandler ikonHandler = IkonResolverProvider.getInstance(JavaFXFontLoader.getInstance()).resolve(n.getDescription());
+                // PATCHED: IkonResolverProvider keeps the FontLoader of its first caller
+                // (e.g. ikonli-swing), so make sure the JavaFX font is registered too.
+                JavaFXFontLoader.register(ikonHandler);
                 setStyle(normalizeStyle(getStyle(), "-fx-font-family", "'" + ikonHandler.getFontFamily() + "'"));
                 int code = n.getCode();
                 if (code <= '\uFFFF') {

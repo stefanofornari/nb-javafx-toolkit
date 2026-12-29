@@ -1,5 +1,7 @@
 #unreleased - v0.1.2
 - Patched Ikonli `FontIcon` and `StackedFontIcon` to use the public `javafx.css.StyleConverter` converters; `org.netbeans.libs.javafx` does not export `javafx.css.converter`, so styling any icon failed with `NoClassDefFoundError: javafx/css/converter/SizeConverter`
+- Patched Ikonli `JavaFXFontLoader` to load icon fonts from the resource stream; inside NetBeans `Font.loadFont(url)` silently failed on module class loader URLs and icons were drawn with a fallback (CJK) font
+- Patched Ikonli `FontIcon` to always register its font with `JavaFXFontLoader`; `IkonResolverProvider` keeps the `FontLoader` of its first caller, so once `ikonli-swing` resolved an icon the JavaFX icon fonts were never loaded
 
 #20261227 - v0.1.1
 - Added UpdateCenterOptIn to offer plugin update centers
