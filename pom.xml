@@ -73,6 +73,12 @@
                     <li>com.github.stefanofornari:commonsfx</li>
                 </ul>
             </li>
+            <li>
+                <b>Ste FX Controls v0.0.0</b>
+                <ul>
+                    <li>com.github.stefanofornari:ste-fx-controls</li>
+                </ul>
+            </li>
         </ul>
         ]]>
     </description>
@@ -121,6 +127,7 @@
         <ikonli.version>12.4.0</ikonli.version>
         <atlantafx.version>2.1.0</atlantafx.version>
         <commonsfx.version>0.0.1</commonsfx.version>
+        <ste-fx-controls.version>0.0.0-SNAPSHOT</ste-fx-controls.version>
     </properties>
 
     <!--
@@ -171,6 +178,32 @@
             <groupId>com.github.stefanofornari</groupId>
             <artifactId>commonsfx</artifactId>
             <version>${commonsfx.version}</version>
+        </dependency>
+
+        <!--
+                Ste FX Commons
+        -->
+        <dependency>
+            <groupId>com.github.stefanofornari</groupId>
+            <artifactId>ste-fx-controls</artifactId>
+            <version>${ste-fx-controls.version}</version>
+        </dependency>
+
+        <!-- no need to be published as module's packages -->
+        <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy</artifactId>
+            <version>1.18.17</version>
+        </dependency>
+        <dependency>
+            <groupId>org.ow2.asm</groupId>
+            <artifactId>asm</artifactId>
+            <version>9.8</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.findbugs</groupId>
+            <artifactId>jsr305</artifactId>
+            <version>3.0.2</version>
         </dependency>
 
         <!--
@@ -550,17 +583,18 @@
                 <extensions>true</extensions>
                 <configuration>
                     <publicPackages>
-                        <publicPackage>animatefx.animation.*</publicPackage>
+                        <publicPackage>animatefx.animation.**</publicPackage>
                         <publicPackage>atlantafx.**</publicPackage>
                         <publicPackage>com.sun.javafx.**</publicPackage>
                         <publicPackage>com.dlsc.formsfx.**</publicPackage>
                         <publicPackage>com.dlsc.preferencesfx.**</publicPackage>
-                        <publicPackage>devtoolsfx.gui.*</publicPackage>
+                        <publicPackage>devtoolsfx.gui.**</publicPackage>
                         <publicPackage>javafx.**</publicPackage>
                         <publicPackage>org.controlsfx.**</publicPackage>
-                        <publicPackage>org.kordamp.ikonli.*</publicPackage>
+                        <publicPackage>org.kordamp.ikonli.**</publicPackage>
                         <publicPackage>ste.commons.javafx.**</publicPackage>
                         <publicPackage>ste.netbeans.javafx.**</publicPackage>
+                        <publicPackage>ste.fx.control.**</publicPackage>
                     </publicPackages>
                     <useOSGiDependencies>false</useOSGiDependencies>
                 </configuration>
