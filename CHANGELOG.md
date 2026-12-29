@@ -1,3 +1,6 @@
+#unreleased - v0.1.2
+- Patched Ikonli `FontIcon` and `StackedFontIcon` to use the public `javafx.css.StyleConverter` converters; `org.netbeans.libs.javafx` does not export `javafx.css.converter`, so styling any icon failed with `NoClassDefFoundError: javafx/css/converter/SizeConverter`
+
 #20261227 - v0.1.1
 - Added UpdateCenterOptIn to offer plugin update centers
 - Added UpdateCenterSetup to offer the JavaFX Toolkit update center
